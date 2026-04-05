@@ -47,22 +47,22 @@ export ANTHROPIC_API_KEY="sk-ant-..."   # or add to .env
 
 ```bash
 # Basic refactoring (output to stdout)
-python cli.py refactor sample_dirty_code.py
+python cli.py refactor examples/sample_dirty_code.py
 
 # Save the result to a file
-python cli.py refactor sample_dirty_code.py --output clean_version.py
+python cli.py refactor examples/sample_dirty_code.py --output clean_version.py
 
 # Show the full Chain-of-Thought analysis before the code
-python cli.py refactor sample_dirty_code.py --show-analysis
+python cli.py refactor examples/sample_dirty_code.py --show-analysis
 
 # Add extra focus areas
-python cli.py refactor sample_dirty_code.py \
+python cli.py refactor examples/sample_dirty_code.py \
   --focus "improve error handling" \
   --focus "add type hints" \
   --output clean_version.py
 
 # Validate only (security dry-run, no API call)
-python cli.py validate sample_dirty_code.py
+python cli.py validate examples/sample_dirty_code.py
 
 # List all supported languages
 python cli.py info
@@ -99,7 +99,10 @@ clean_code_bot/
 ├── refactorer.py           # Core pipeline (validation → prompt → API → output)
 ├── prompt_templates.py     # Chain-of-Thought prompt builder & response parser
 ├── security.py             # Input validation & prompt-injection defence
-├── sample_dirty_code.py    # Example "messy" file to test with
+├── examples/
+│   ├── sample_dirty_code.py    # Example "messy" file to test with
+│   └── refactored_sample.py    # Pre-generated refactored output for reference
+├── .env                    # API key configuration (not committed)
 ├── requirements.txt
 └── README.md
 ```
